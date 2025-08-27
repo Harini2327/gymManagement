@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gym Members</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Overlay to make table readable */
+        .overlay {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e44ad; /* Purple */
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .links {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .links a {
+            margin: 0 10px;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        /* Different button colors */
+        .add-btn {
+            background-color: #27ae60; /* Green */
+        }
+
+        .add-btn:hover {
+            background-color: #1e8449;
+        }
+
+        .trainers-btn {
+            background-color: #16a085; /* Teal */
+        }
+
+        .trainers-btn:hover {
+            background-color: #117a65;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #8e44ad; /* Purple header */
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #d1f2eb; /* Light teal */
+        }
+
+        tr:nth-child(odd) {
+            background-color: #f5eaf7; /* Light lavender */
+        }
+
+        tr:hover {
+            background-color: #e8daef; /* Soft purple hover */
+            transition: 0.3s;
+        }
+
+        .action-links a {
+            margin: 0 5px;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .edit {
+            color: white;
+            background-color: #2980b9; /* Blue for edit */
+        }
+
+        .edit:hover {
+            background-color: #21618c;
+        }
+
+        .delete {
+            color: white;
+            background-color: #c0392b; /* Red for delete */
+        }
+
+        .delete:hover {
+            background-color: #922b21;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <h2>All Gym Members</h2>
+
+        <div class="links">
+            <a href="/members/new" class="add-btn">➕ Add New Member</a>
+            <a href="/trainers" class="trainers-btn">🏋 Go to Trainers</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Age</th><th>Gender</th>
+                    <th>Membership</th><th>Contact</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="member : ${members}">
+                    <td th:text="${member.id}"></td>
+                    <td th:text="${member.name}"></td>
+                    <td th:text="${member.age}"></td>
+                    <td th:text="${member.gender}"></td>
+                    <td th:text="${member.membershipType}"></td>
+                    <td th:text="${member.contactNumber}"></td>
+                    <td class="action-links">
+                        <a th:href="@{/members/edit/{id}(id=${member.id})}" class="edit">✏ Edit</a>
+                        <a th:href="@{/members/delete/{id}(id=${member.id})}" class="delete"
+                           onclick="return confirm('Are you sure?');">🗑 Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

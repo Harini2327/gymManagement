@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Gym Member</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b') no-repeat center center/cover;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        /* Overlay for readability */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e44ad; /* Purple */
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: #8e44ad;
+            outline: none;
+            box-shadow: 0 0 8px rgba(142, 68, 173, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #8e44ad, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #732d91, #1e8449);
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2980b9;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #1f618d;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add New Member</h2>
+        <form th:action="@{/members}" th:object="${member}" method="post">
+            <label for="name">Name:</label>
+            <input type="text" th:field="*{name}" id="name" required />
+
+            <label for="age">Age:</label>
+            <input type="number" th:field="*{age}" id="age" required />
+
+            <label for="gender">Gender:</label>
+            <select th:field="*{gender}" id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label for="membershipType">Membership Type:</label>
+            <input type="text" th:field="*{membershipType}" id="membershipType" required />
+
+            <label for="contactNumber">Contact Number:</label>
+            <input type="tel" th:field="*{contactNumber}" id="contactNumber" pattern="[0-9]{10}" required />
+
+            <button type="submit">💾 Save Member</button>
+        </form>
+        <a href="/members">← Back to Members List</a>
+    </div>
+</body>
+</html>
